@@ -1,4 +1,4 @@
-# Copyright (c) 2026, RTE (http://www.rte-france.com), University of Kassel Department e2n 
+# Copyright (c) 2026, RTE (http://www.rte-france.com), University of Kassel Department e2n
 # (https://www.uni-kassel.de/eecs/en/sections/sustainable-electrical-energy-systems/home.html),
 # and Fraunhofer IEE (https://www.iee.fraunhofer.de/)
 # This Source Code Form is subject to the terms of the Mozilla Public
@@ -26,7 +26,7 @@ class NetworkElementsConverter(ElementsConverter):
     _net_table: str
 
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
-        columns = [a for a in self.attributes if a != "id"] # relic from pypowsybl-to-energnn, can probably be deleted
+        columns = [a for a in self.attributes if a != "id"]  # relic from pypowsybl-to-energnn, can probably be deleted
         return net[self._net_table][columns]
 
 
@@ -36,9 +36,11 @@ class BusConverter(ElementsConverter):
         bus_df['energnn_adress'] = bus_df.index.astype(int)
         return bus_df
 
+
 class ExtGridConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.ext_grid
+
 
 class LineConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
@@ -48,25 +50,31 @@ class LineConverter(ElementsConverter):
         line_df['c_nf'] = line_df.c_nf_per_km * line_df.length_km
         return line_df
 
+
 class LoadConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.load
+
 
 class GenConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.gen
 
+
 class SgenConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.sgen
+
 
 class ShuntConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.shunt
 
+
 class TrafoConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.trafo
+
 
 class ResBusConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
@@ -74,29 +82,36 @@ class ResBusConverter(ElementsConverter):
         res_bus_df['energnn_adress'] = res_bus_df.index.astype(int)
         return res_bus_df
 
+
 class ResLineConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.res_line
+
 
 class ResLoadConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.res_load
 
+
 class ResExtGridConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.res_ext_grid
+
 
 class ResGenConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.res_gen
 
+
 class ResSgenConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.res_sgen
 
+
 class ResShuntConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
         return net.res_shunt
+
 
 class ResTrafoConverter(ElementsConverter):
     def _get_table(self, *, net: pandapowerNet, **kwargs) -> pd.DataFrame:
