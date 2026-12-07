@@ -8,7 +8,7 @@
 
 import pandas as pd
 from energnn.converter import ElementsConverter
-from pandapower.auxiliary import pandapowerNet
+from pandapower.auxiliary import pandapowerNet  # type: ignore[import-untyped]
 
 
 class NetworkElementsConverter(ElementsConverter):
