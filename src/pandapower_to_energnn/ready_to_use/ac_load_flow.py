@@ -1,4 +1,4 @@
-# Copyright (c) 2026, RTE (http://www.rte-france.com), University of Kassel Department e2n 
+# Copyright (c) 2026, RTE (http://www.rte-france.com), University of Kassel Department e2n
 # (https://www.uni-kassel.de/eecs/en/sections/sustainable-electrical-energy-systems/home.html),
 # and Fraunhofer IEE (https://www.iee.fraunhofer.de/)
 # This Source Code Form is subject to the terms of the Mozilla Public
